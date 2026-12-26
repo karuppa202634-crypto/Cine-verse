@@ -1,0 +1,155 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidWatchlistItem(data) {
+      return data.userId is string &&
+        data.userId == request.auth.uid &&
+        data.tmdbId is int &&
+        data.tmdbId > 0 &&
+        data.tmdbId <= 999999999 &&
+        data.title is string &&
+        data.title.size() >= 1 &&
+        data.title.size() <= 300 &&
+        isValidOptionalString(data, 'posterPath', 300) &&
+        isValidOptionalString(data, 'backdropPath', 300) &&
+        isValidOptionalString(data, 'releaseDate', 40) &&
+        data.originalLanguage is string &&
+        data.originalLanguage.size() >= 1 &&
+        data.originalLanguage.size() <= 16 &&
+        data.voteAverage is number &&
+        data.voteAverage >= 0 &&
+        data.voteAverage <= 10 &&
+        isValidOptionalString(data, 'genreSummary', 200) &&
+        data.listCategory in ['WATCH_LATER', 'FAVORITE', 'BOTH'] &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidChatMessage(data) {
+      return data.userId is string &&
+        data.userId == request.auth.uid &&
+        data.role in ['user', 'model'] &&
+        data.text is string &&
+        data.text.size() >= 1 &&
+        data.text.size() <= 20000 &&
+        data.sequence is int &&
+        data.sequence >= 0 &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    match /users/{userId}/watchlist/{movieId} {
+      allow get: if isOwner(userId) && isValidId(movieId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+        isValidId(movieId) &&
+        incoming().keys().hasAll([
+          'userId',
+          'tmdbId',
+          'title',
+          'originalLanguage',
+          'voteAverage',
+          'listCategory',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId',
+          'tmdbId',
+          'title',
+          'posterPath',
+          'backdropPath',
+          'releaseDate',
+          'originalLanguage',
+          'voteAverage',
+          'genreSummary',
+          'listCategory',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidWatchlistItem(incoming());
+
+      allow update: if isOwner(userId) &&
+        isValidId(movieId) &&
+        isValidWatchlistItem(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().tmdbId == existing().tmdbId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title',
+          'posterPath',
+          'backdropPath',
+          'releaseDate',
+          'originalLanguage',
+          'voteAverage',
+          'genreSummary',
+          'listCategory',
+          'updatedAt'
+        ]);
+
+      allow delete: if isOwner(userId) && isValidId(movieId);
+    }
+
+    match /users/{userId}/chatMessages/{messageId} {
+      allow get: if isOwner(userId) && isValidId(messageId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+        isValidId(messageId) &&
+        incoming().keys().hasAll([
+          'userId',
+          'role',
+          'text',
+          'sequence',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId',
+          'role',
+          'text',
+          'sequence',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidChatMessage(incoming());
+
+      allow update: if false;
+      allow delete: if isOwner(userId) && isValidId(messageId);
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Cinema AI",
+  "description": "Cinematic multilingual movie discovery app with live TMDB data, personal watchlist, and a Gemini AI cinema assistant supporting Tamil and English.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

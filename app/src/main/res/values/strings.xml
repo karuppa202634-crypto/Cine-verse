@@ -1,0 +1,80 @@
+<resources>
+    <string name="app_name">Cinema AI</string>
+    <string name="tagline">World Cinema. Powered by Gemini AI.</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_watchlist">Watchlist</string>
+    <string name="nav_ai">Cinema AI</string>
+
+    <!-- Auth -->
+    <string name="auth_title">CINEMA AI</string>
+    <string name="auth_subtitle">Discover global films in Tamil, Telugu, Malayalam, Kannada, Hindi, English, Korean &amp; Japanese — guided exclusively by Google Gemini.</string>
+    <string name="auth_sign_in_button">Continue with Google</string>
+    <string name="auth_note">Sign in to sync your personal watchlist, favorites, and Cinema AI chat history securely.</string>
+    <string name="auth_sign_out">Sign out</string>
+
+    <!-- Home -->
+    <string name="home_featured">FEATURED TONIGHT</string>
+    <string name="home_trending">Trending Now</string>
+    <string name="home_latest">Recently Released</string>
+    <string name="home_popular">Popular Worldwide</string>
+    <string name="home_upcoming">Coming Soon</string>
+    <string name="home_view_details">Details</string>
+    <string name="home_ask_ai">Ask AI</string>
+
+    <!-- TMDB setup notice -->
+    <string name="tmdb_missing_title">Connect Live TMDB Database</string>
+    <string name="tmdb_missing_body">To load live international movie listings, posters, cast, ratings, and official trailers, add your TMDB_API_KEY in the AI Studio Secrets panel and rebuild the app. Gemini AI chat works right away without a Gemini key.</string>
+    <string name="tmdb_missing_cta">Open Cinema AI Meanwhile</string>
+    <string name="tmdb_retry">Retry</string>
+    <string name="tmdb_api_hint">Get a free TMDB v3 API key at themoviedb.org/settings/api</string>
+
+    <!-- Search -->
+    <string name="search_hint">Search movies, actors, or directors…</string>
+    <string name="search_empty_title">Explore World Cinema</string>
+    <string name="search_empty_body">Search by movie title, actor, or director, or filter by language and genre above.</string>
+    <string name="search_no_results">No matches found for your current filters.</string>
+    <string name="search_mode_all">All</string>
+    <string name="search_mode_movies">Movies</string>
+    <string name="search_mode_people">Actors &amp; Directors</string>
+
+    <!-- Details -->
+    <string name="detail_trailer">Watch Official Trailer</string>
+    <string name="detail_no_trailer">Trailer unavailable</string>
+    <string name="detail_imdb">View on IMDb</string>
+    <string name="detail_director">Director</string>
+    <string name="detail_story">Story Overview</string>
+    <string name="detail_cast">Cast &amp; Crew</string>
+    <string name="detail_watch_later">Watch Later</string>
+    <string name="detail_saved">In Watchlist</string>
+    <string name="detail_favorite">Favorite</string>
+    <string name="detail_favorited">Favorited</string>
+    <string name="detail_ask_ai">Ask Cinema AI</string>
+    <string name="detail_spoiler_note">Legal metadata &amp; official trailer links only.</string>
+
+    <!-- Watchlist -->
+    <string name="watchlist_title">My Watchlist</string>
+    <string name="watchlist_filter_all">All Saved</string>
+    <string name="watchlist_filter_later">Watch Later</string>
+    <string name="watchlist_filter_favorites">Favorites</string>
+    <string name="watchlist_empty_title">Your Screening Room Is Empty</string>
+    <string name="watchlist_empty_body">Save movies you want to watch later or mark your all-time favorites to build your personal collection.</string>
+    <string name="watchlist_remove">Remove</string>
+
+    <!-- Cinema AI -->
+    <string name="ai_title">CINEMA AI</string>
+    <string name="ai_subtitle">Powered exclusively by Google Gemini</string>
+    <string name="ai_input_hint">Ask in English or தமிழ் about any movie…</string>
+    <string name="ai_clear_chat">Clear Chat</string>
+    <string name="ai_clear_confirm_title">Clear chat history?</string>
+    <string name="ai_clear_confirm_body">This will permanently remove your Cinema AI conversation history.</string>
+    <string name="ai_confirm">Clear</string>
+    <string name="ai_cancel">Cancel</string>
+    <string name="ai_thinking">Cinema AI is thinking…</string>
+    <string name="ai_welcome_title">Your Personal Film Companion</string>
+    <string name="ai_welcome_body">Ask in Tamil or English for spoiler-free story guides, personalized recommendations, director deep-dives, or anything about cinema and filmmaking.</string>
+    <string name="ai_send_cd">Send message</string>
+    <string name="ai_retry">Retry</string>
+</resources>

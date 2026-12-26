@@ -1,0 +1,124 @@
+{
+  "entities": {
+    "WatchlistItem": {
+      "title": "WatchlistItem",
+      "description": "A movie saved to a user's personal watchlist, favorites, or both, keyed by TMDB movie ID.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "tmdbId": {
+          "type": "integer",
+          "description": "Official TMDB numeric movie identifier."
+        },
+        "title": {
+          "type": "string",
+          "description": "Display title of the movie."
+        },
+        "posterPath": {
+          "type": "string",
+          "description": "Optional TMDB poster relative path."
+        },
+        "backdropPath": {
+          "type": "string",
+          "description": "Optional TMDB backdrop relative path."
+        },
+        "releaseDate": {
+          "type": "string",
+          "description": "Optional ISO release date string (YYYY-MM-DD)."
+        },
+        "originalLanguage": {
+          "type": "string",
+          "description": "ISO 639-1 original language code (e.g., ta, te, ml, kn, hi, en, ko, ja)."
+        },
+        "voteAverage": {
+          "type": "number",
+          "description": "TMDB average rating from 0.0 to 10.0."
+        },
+        "genreSummary": {
+          "type": "string",
+          "description": "Optional comma-separated genre labels."
+        },
+        "listCategory": {
+          "type": "string",
+          "enum": ["WATCH_LATER", "FAVORITE", "BOTH"],
+          "description": "Saved category in the user's library."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on every write."
+        }
+      },
+      "required": [
+        "userId",
+        "tmdbId",
+        "title",
+        "originalLanguage",
+        "voteAverage",
+        "listCategory",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A single conversational turn in the user's Cinema AI (Gemini) chat history.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"],
+          "description": "Sender role in the Gemini conversation."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message text in English or Tamil."
+        },
+        "sequence": {
+          "type": "integer",
+          "description": "Monotonic client turn sequence for deterministic ordering."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        }
+      },
+      "required": [
+        "userId",
+        "role",
+        "text",
+        "sequence",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/watchlist/{movieId}": {
+      "schema": { "$ref": "#/entities/WatchlistItem" },
+      "description": "Per-user saved movies (favorites and watch later)."
+    },
+    "/users/{userId}/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Per-user Cinema AI Gemini conversation history."
+    }
+  }
+}
